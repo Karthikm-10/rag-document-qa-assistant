@@ -2,8 +2,8 @@
 import os
 
 from dotenv import load_dotenv
-import ollama
 from groq import Groq
+import ollama
 
 from logger_config import logger
 
@@ -14,7 +14,6 @@ GROQ_MODEL_NAME = "openai/gpt-oss-20b"
 
 
 def get_config(name, default=None):
-    """Read configuration from environment variables or Streamlit secrets."""
     value = os.getenv(name)
 
     if value:
@@ -37,10 +36,7 @@ def generate_answer(prompt):
             if not api_key:
                 raise ValueError("GROQ_API_KEY is not configured.")
 
-            logger.info(
-                "Sending prompt to Groq model: %s",
-                GROQ_MODEL_NAME
-            )
+            logger.info("Sending prompt to Groq model: %s", GROQ_MODEL_NAME)
 
             client = Groq(api_key=api_key)
 
@@ -55,10 +51,7 @@ def generate_answer(prompt):
                             "information is not available in the uploaded documents."
                         )
                     },
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
+                    {"role": "user", "content": prompt}
                 ],
                 temperature=0
             )
@@ -71,10 +64,7 @@ def generate_answer(prompt):
                 "http://localhost:11434"
             )
 
-            logger.info(
-                "Sending prompt to Ollama model: %s",
-                MODEL_NAME
-            )
+            logger.info("Sending prompt to Ollama model: %s", MODEL_NAME)
 
             client = ollama.Client(host=ollama_host)
 
