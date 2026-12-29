@@ -1,0 +1,16 @@
+
+services:
+  rag-api:
+    build: .
+    container_name: rag-document-api
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: "http://host.docker.internal:11434"
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./data/documents:/app/data/documents
+      - ./logs:/app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
